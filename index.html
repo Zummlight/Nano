@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дослідження: Вибір ПК | Cyber OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Відновлена яскрава Кіберпанк палітра */
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff003c;
+            --neon-yellow: #fcee0a;
+            --dark-bg: #050505;
+            --panel-bg: rgba(10, 10, 15, 0.85);
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            background-image:
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Scanlines */
+        body::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 50;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Оригінальний кольоровий Glitch */
+        .glitch-wrapper {
+            position: relative;
+        }
+
+        .glitch {
+            position: relative;
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75), -0.025em -0.05em 0 rgba(0, 243, 255, 0.75), 0.025em 0.05em 0 rgba(252, 238, 10, 0.75);
+            animation: glitch 500ms infinite;
+        }
+
+        .glitch span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .glitch span:first-child {
+            animation: glitch 650ms infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            transform: translate(-0.025em, -0.0125em);
+            opacity: 0.8;
+        }
+
+        .glitch span:last-child {
+            animation: glitch 375ms infinite;
+            clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%);
+            transform: translate(0.0125em, 0.025em);
+            opacity: 0.8;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75), -0.05em -0.025em 0 rgba(0, 243, 255, 0.75), -0.025em 0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            14% {
+                text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75), -0.05em -0.025em 0 rgba(0, 243, 255, 0.75), -0.025em 0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            15% {
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 60, 0.75), 0.025em 0.025em 0 rgba(0, 243, 255, 0.75), -0.05em -0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            49% {
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 60, 0.75), 0.025em 0.025em 0 rgba(0, 243, 255, 0.75), -0.05em -0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            50% {
+                text-shadow: 0.025em 0.05em 0 rgba(255, 0, 60, 0.75), 0.05em 0 0 rgba(0, 243, 255, 0.75), 0 -0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            99% {
+                text-shadow: 0.025em 0.05em 0 rgba(255, 0, 60, 0.75), 0.05em 0 0 rgba(0, 243, 255, 0.75), 0 -0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+
+            100% {
+                text-shadow: -0.025em 0 0 rgba(255, 0, 60, 0.75), -0.025em -0.025em 0 rgba(0, 243, 255, 0.75), -0.025em -0.05em 0 rgba(252, 238, 10, 0.75);
+            }
+        }
+
+        /* --- ВАРІАНТИ БОКСІВ З ІНФОРМАЦІЄЮ --- */
+        /* Базовий Cyan бокс */
+        .cyber-box {
+            position: relative;
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-cyan);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.1);
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            z-index: 10;
+        }
+
+        .cyber-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            border-top: 2px solid var(--neon-pink);
+            border-left: 2px solid var(--neon-pink);
+        }
+
+        .cyber-box:hover {
+            border-color: var(--neon-pink);
+            box-shadow: inset 0 0 20px rgba(255, 0, 60, 0.1), 0 0 10px rgba(255, 0, 60, 0.2);
+        }
+
+        /* Жовтий бокс (Цілі/Дані) */
+        .cyber-box-yellow {
+            border-color: var(--neon-yellow);
+            box-shadow: inset 0 0 15px rgba(252, 238, 10, 0.1);
+        }
+
+        .cyber-box-yellow::before {
+            border-color: var(--neon-cyan);
+        }
+
+        .cyber-box-yellow:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Рожевий бокс (Важливе/Увага) */
+        .cyber-box-pink {
+            border-color: var(--neon-pink);
+            background: rgba(255, 0, 60, 0.05);
+            clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
+        }
+
+        .cyber-box-pink::before {
+            border-top: 2px solid var(--neon-yellow);
+            border-left: 2px solid var(--neon-yellow);
+            left: 20px;
+        }
+
+        /* Мінімалістична картка для характеристик */
+        .cyber-data-card {
+            border-left: 4px solid var(--neon-cyan);
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cyber-data-card:hover {
+            border-left-color: var(--neon-pink);
+            background: linear-gradient(90deg, rgba(255, 0, 60, 0.1), transparent);
+            transform: translateX(5px);
+        }
+
+        /* --- КНОПКИ --- */
+        .btn-cyber {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+
+        .btn-cyan {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .btn-cyan:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .btn-pink {
+            background: rgba(255, 0, 60, 0.1);
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .btn-pink:hover {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        /* Місця для картинок */
+        .image-placeholder {
+            position: relative;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .image-placeholder.pink-border {
+            border-color: var(--neon-pink);
+        }
+
+        .image-placeholder.yellow-border {
+            border-color: var(--neon-yellow);
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.7s ease;
+            z-index: 2;
+        }
+
+        .image-placeholder:hover::before {
+            left: 200%;
+        }
+
+        /* Стилі для розтягування картинок по рамці */
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .image-placeholder:hover img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Контейнер для відео */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+            transition: border-color 0.3s;
+        }
+
+        .video-container:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Прогрес бари та теги */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            animation: loadBar 1.5s ease-out forwards;
+        }
+
+        .progress-fill.pink {
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .progress-fill.yellow {
+            background: var(--neon-yellow);
+            box-shadow: 0 0 10px var(--neon-yellow);
+        }
+
+        @keyframes loadBar {
+            from {
+                width: 0;
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .tag.pink {
+            background: rgba(255, 0, 60, 0.1);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .tag.yellow {
+            background: rgba(252, 238, 10, 0.1);
+            border-color: var(--neon-yellow);
+            color: var(--neon-yellow);
+        }
+
+        /* Навігація */
+        .cyber-nav {
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 4px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .nav-link {
+            color: white;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--neon-yellow);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--neon-pink);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            scroll-margin-top: 120px;
+        }
+    </style>
+</head>
+
+<body class="text-lg">
+
+    <!-- Fixed Navigation Header -->
+    <nav class="cyber-nav fixed top-0 left-0 w-full z-[100] px-4 py-4 md:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-[var(--neon-cyan)] font-bold text-xl cyber-font tracking-widest flex items-center gap-2">
+                <span class="w-3 h-3 bg-[var(--neon-pink)] inline-block animate-pulse"></span>
+                SYS.EDU_10
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                <a href="#intro" class="nav-link">Головна</a>
+                <a href="#criteria" class="nav-link">Критерії</a>
+                <a href="#form-factor" class="nav-link">Тип ПК</a>
+                <a href="#components" class="nav-link">Залізо</a>
+                <a href="#extra" class="nav-link">Додатково</a>
+                <a href="#peripherals" class="nav-link">Периферія</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto relative z-10 pt-32 pb-20 px-4 md:px-8">
+
+        <!-- Header / Intro Section -->
+        <header id="intro" class="mb-16 reveal active">
+
+            <!-- Авторський блок -->
+            <div
+                class="inline-flex items-center gap-3 border border-[var(--neon-pink)] bg-[rgba(255,0,60,0.05)] px-4 py-2 mb-6">
+                <div class="w-2 h-2 bg-[var(--neon-yellow)] rounded-full animate-ping"></div>
+                <span class="cyber-font text-sm md:text-base text-[var(--neon-pink)] uppercase tracking-widest">
+                    Авторизація: Мироненко Каміла // Учениця 10 класу
+                </span>
+            </div>
+
+            <div class="border-l-4 border-[var(--neon-yellow)] pl-6 py-2 relative mb-6">
+                <div class="glitch-wrapper mb-4">
+                    <h1 class="glitch text-5xl md:text-7xl tracking-wider" data-text="ВИБІР КОМП'ЮТЕРА">ВИБІР КОМП'ЮТЕРА
+                    </h1>
+                </div>
+                <h2 class="text-2xl md:text-3xl text-[var(--neon-cyan)] cyber-font mt-2">ІДЕАЛЬНА ЗБІРКА ДЛЯ НАВЧАННЯ ТА
+                    РОЗВИТКУ</h2>
+            </div>
+
+            <!-- Кнопки дії -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                <a href="https://www.canva.com/design/DAHDppzKzNc/RPVMDTh1clCa8xXvoMsWpg/edit?utm_content=DAHDppzKzNc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+                    class="btn-cyber btn-cyan">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 00-2-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                    ДИВИТИСЯ ПРЕЗЕНТАЦІЮ
+                </a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfdt4y5vtnAlWOCrJ0pnobmbmh7KwgkxW1xrHAnAAEwkuusw/viewform?usp=dialog"
+                    target="_blank" class="btn-cyber btn-pink">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                        </path>
+                    </svg>
+                    ПРОЙТИ ОПИТУВАННЯ
+                </a>
+            </div>
+
+            <!-- Головне зображення -->
+            <div class="image-placeholder yellow-border h-[300px] md:h-[450px]">
+                <img src="https://i.ibb.co/RkVkJTbH/AOI-d-8v-Kxev-UK30-LPie-H1-PM1-Mq-J27-BTn4gdr9-Qowvltk25j4p-QX8-Hgo-ELTu9v-Osl-Aeb-BMCi-Jkr-NKOvlo4o-Wjn-K.png"
+                    alt="Кіберпанк комп'ютерний клас">
+            </div>
+
+            <div class="cyber-box cyber-box-yellow p-6 md:p-8 mt-8">
+                <h3 class="cyber-font text-2xl mb-3 flex items-center gap-2 text-[var(--neon-yellow)]">
+                    МЕТА ДОСЛІДЖЕННЯ
+                </h3>
+                <p class="text-gray-200 leading-relaxed text-xl">
+                    Дослідити, від чого залежить вибір нового комп'ютера, та запропонувати на основі цього значення
+                    оптимальних властивостей системи для домашньої роботи учня 10-го класу. Я враховую зростаючі
+                    потреби у багатозадачності, базовому програмуванні та комфортному відпочинку.
+                </p>
+            </div>
+        </header>
+
+        <main class="space-y-16">
+
+            <!-- Section 1: Критерії -->
+            <section id="criteria" class="reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-[var(--neon-cyan)] cyber-font tracking-wide">ВІД ЧОГО ЗАЛЕЖИТЬ
+                        ВИБІР?</h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 01</span>
+                </div>
+
+                <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                    Для старшокласника комп'ютер — це портал до освіти, комунікації та саморозвитку. Але перш ніж
+                    купувати техніку, потрібно чесно відповісти на три запитання:
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div
+                        class="bg-[rgba(255,255,255,0.03)] p-5 border-t-2 border-[var(--neon-pink)] hover:bg-[rgba(255,0,60,0.05)] transition-colors">
+                        <h4 class="text-[var(--neon-pink)] font-bold text-xl mb-3 cyber-font">01. ЗАВДАННЯ</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed">Лише реферати у Word та пошук в інтернеті? Або
+                            ж потрібен рендер відео для YouTube, компіляція коду чи 3D-дизайн? Складні завдання
+                            потребують потужної відеокарти.</p>
+                    </div>
+                    <div
+                        class="bg-[rgba(255,255,255,0.03)] p-5 border-t-2 border-[var(--neon-cyan)] hover:bg-[rgba(0,243,255,0.05)] transition-colors">
+                        <h4 class="text-[var(--neon-cyan)] font-bold text-xl mb-3 cyber-font">02. МОБІЛЬНІСТЬ</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed">Якщо є необхідність працювати в школі, в
+                            укритті під час тривог або в дорозі — вибір жорстко обмежується ноутбукам.</p>
+                    </div>
+                    <div
+                        class="bg-[rgba(255,255,255,0.03)] p-5 border-t-2 border-[var(--neon-yellow)] hover:bg-[rgba(252,238,10,0.05)] transition-colors">
+                        <h4 class="text-[var(--neon-yellow)] font-bold text-xl mb-3 cyber-font">03. БЮДЖЕТ</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed">Оптимальний баланс. Надто дешевий пристрій
+                            стане непридатним за рік, а флагманська збірка за $3000 — це надлишкова трата ресурсів для
+                            шкільних потреб.</p>
+                    </div>
+                </div>
+
+                <div class="image-placeholder cyan-border h-[200px] md:h-[350px]">
+                    <img src="https://i.ibb.co/NgrVL9W5/9baa9a262fa6971d2ea6415f894140fd.png" alt="Критерії вибору ПК">
+                </div>
+            </section>
+
+            <!-- Section 2: Форм-фактор -->
+            <section id="form-factor" class="reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-[var(--neon-yellow)] cyber-font tracking-wide">ПК чи НОУТБУК?
+                    </h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 02</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- ПК -->
+                    <div>
+                        <div class="image-placeholder h-48 mb-4 pink-border">
+                            <img src="https://i.ibb.co/CsNrLWQ9/1430add212e60456db3b0070f9132994.png"
+                                alt="Кіберпанк ПК">
+                        </div>
+                        <h3 class="text-2xl text-[var(--neon-cyan)] cyber-font mb-4 flex items-center gap-2">
+                            <span class="text-3xl">🖥️</span> СТАЦІОНАРНИЙ ПК
+                        </h3>
+                        <ul class="space-y-3 text-gray-300 text-base">
+                            <li class="flex gap-2"><span class="text-[var(--neon-cyan)]">✓</span> <strong>Більше
+                                    потужності за ті ж гроші.</strong> За ціну середнього ноутбука можна зібрати значно
+                                потужнішу машину.</li>
+                            <li class="flex gap-2"><span class="text-[var(--neon-cyan)]">✓</span> <strong>Гнучкий
+                                    апгрейд.</strong> Легко замінити відеокарту чи процесор через кілька років.</li>
+                            <li class="flex gap-2"><span class="text-[var(--neon-pink)]">✗</span> <strong>Нульова
+                                    мобільність.</strong> Не працює без світла (без дорогого зарядного пристрою) і
+                                прив'язаний до кімнати.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ноутбук -->
+                    <div>
+                        <div class="image-placeholder h-48 mb-4 cyan-border">
+                            <img src="https://i.ibb.co/pvqs7Yw3/AOI-d-9-A2-c1-M7l5myh-XMr-Vgt-R4pu-Gtecw-h-TR1-OHp-Da0-UK5-Xb-Gp0pdpt0-Rf0-Pyr-VKPi8-b8eaox1-Ci-en-FEWh-SPgr.png"
+                                alt="Кіберпанк Ноутбук">
+                        </div>
+                        <h3 class="text-2xl text-[var(--neon-pink)] cyber-font mb-4 flex items-center gap-2">
+                            <span class="text-3xl">💻</span> НОУТБУК
+                        </h3>
+                        <ul class="space-y-3 text-gray-300 text-base">
+                            <li class="flex gap-2"><span class="text-[var(--neon-pink)]">✓</span> <strong>Абсолютна
+                                    мобільність.</strong> Школа, подорожі, кафе — він завжди поруч.</li>
+                            <li class="flex gap-2"><span class="text-[var(--neon-pink)]">✓</span>
+                                <strong>Автономність.</strong> Вбудована батарея дозволяє вчитися навіть під час
+                                відключень електроенергії.
+                            </li>
+                            <li class="flex gap-2"><span class="text-[var(--neon-cyan)]">✗</span> <strong>Складність
+                                    апгрейду.</strong> Найчастіше можна збільшити лише обсяг пам'яті (RAM/SSD). Процесор
+                                і відеокарта впаяні.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Новий тип боксу (Попередження) -->
+                <div class="cyber-box-pink p-6">
+                    <h4 class="text-[var(--neon-yellow)] font-bold text-xl mb-2 cyber-font flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                            </path>
+                        </svg>
+                        УВАГА: МІФ ПРО "ІГРОВІ НОУТБУКИ"
+                    </h4>
+                    <p class="text-gray-300">
+                        Дешеві ігрові ноутбуки часто страждають від перегріву. Якщо потрібна стабільна
+                        максимальна потужність для тривалих навантажень (важкі ігри, довгий рендер), ПК завжди буде
+                        кращим вибором завдяки повноцінній системі охолодження.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: Відео Огляд -->
+            <section id="media" class="reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-white cyber-font tracking-wide">ВІДЕО-АНАЛІЗ</h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 02.5</span>
+                </div>
+
+                <p class="text-gray-300 mb-6 text-lg">
+                    Як правильно підбирати комплектуючі та на чому можна зекономити? Раджу переглянути цей тематичний
+                    огляд:
+                </p>
+
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/lvIX3fHOlXc?rel=0" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Section 4: Комплектуючі -->
+            <section id="components" class="reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-[var(--neon-pink)] cyber-font tracking-wide">ІДЕАЛЬНА ЗБІРКА:
+                        ЗАЛІЗО</h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 03</span>
+                </div>
+
+                <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                    Ось детальний розбір кожної деталі, яка формує ідеальну станцію для навчання 10-класника у 2026
+                    році.
+                </p>
+
+                <div class="cyber-box p-6 md:p-10 space-y-12">
+
+                    <!-- CPU -->
+                    <div class="grid md:grid-cols-3 gap-6 items-center border-b border-gray-800 pb-8">
+                        <div class="md:col-span-2">
+                            <h3 class="text-2xl text-[var(--neon-cyan)] cyber-font mb-3">ПРОЦЕСОР (CPU)</h3>
+                            <div class="mb-4">
+                                <span class="tag">Intel Core i5 (12400F / 13400F)</span>
+                                <span class="tag">AMD Ryzen 5 (5600 / 7600)</span>
+                            </div>
+                            <p class="text-gray-300 text-lg">
+                                <strong>Чому так:</strong> 6 ядер і 12 потоків — це база. Процесори середнього класу
+                                забезпечують швидку роботу без "зависань" під час онлайн-уроків з відкритим на фоні
+                                браузером. Брати i9 чи Ryzen 9 для школи — марна трата коштів.
+                            </p>
+                            <div class="progress-bar mt-4">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="image-placeholder h-32 rounded pink-border">
+                            <img src="https://i.ibb.co/9Hs12xkz/hero-image-fill-size-1200x675.jpg" alt="Процесор CPU">
+                        </div>
+                    </div>
+
+                    <!-- RAM -->
+                    <div class="grid md:grid-cols-3 gap-6 items-center border-b border-gray-800 pb-8">
+                        <div class="image-placeholder h-32 rounded yellow-border hidden md:flex">
+                            <img src="https://i.ibb.co/hFwPfWmp/ddr4-vs-ddr5-a-960x6501736824868.jpg"
+                                alt="Оперативна пам'ять RAM">
+                        </div>
+                        <div class="md:col-span-2">
+                            <h3 class="text-2xl text-[var(--neon-pink)] cyber-font mb-3">ОПЕРАТИВНА ПАМ'ЯТЬ (RAM)</h3>
+                            <div class="mb-4">
+                                <span class="tag pink">16 ГБ (Мінімум)</span>
+                                <span class="tag pink">32 ГБ (Ідеал)</span>
+                            </div>
+                            <p class="text-gray-300 text-lg">
+                                <strong>Чому так:</strong> Сучасний Google Chrome з 10-ма вкладками "з'їдає" колосальні
+                                обсяги пам'яті. <br>
+                                <em>DDR4 чи DDR5?</em> DDR5 значно швидша і є стандартом майбутнього, але DDR4 все ще
+                                актуальна для бюджетних збірок. Обов'язково ставити 2 планки (наприклад, 2x8 ГБ) для
+                                двоканального режиму.
+                            </p>
+                            <div class="progress-bar mt-4">
+                                <div class="progress-fill pink" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="image-placeholder h-32 rounded yellow-border flex md:hidden">
+                            <img src="https://i.ibb.co/hFwPfWmp/ddr4-vs-ddr5-a-960x6501736824868.jpg"
+                                alt="Оперативна пам'ять RAM">
+                        </div>
+                    </div>
+
+                    <!-- STORAGE -->
+                    <div class="grid md:grid-cols-3 gap-6 items-center border-b border-gray-800 pb-8">
+                        <div class="md:col-span-2">
+                            <h3 class="text-2xl text-[var(--neon-yellow)] cyber-font mb-3">НАКОПИЧУВАЧ (STORAGE)</h3>
+                            <div class="mb-4">
+                                <span class="tag yellow">1 ТБ SSD формату NVMe M.2</span>
+                            </div>
+                            <p class="text-gray-300 text-lg">
+                                <strong>Чому так:</strong> Жорсткі диски (HDD) — це минуле. M.2 SSD підключається прямо
+                                до материнської плати і видає швидкість у 10-20 разів вищу за старі диски. Система
+                                запускатиметься за секунди.
+                            </p>
+                            <div class="progress-bar mt-4">
+                                <div class="progress-fill yellow" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="image-placeholder h-32 rounded cyan-border">
+                            <img src="https://i.ibb.co/chnmqK1X/165922-1697717286-0.jpg" alt="Накопичувач Storage">
+                        </div>
+                    </div>
+
+                    <!-- GPU -->
+                    <div>
+                        <h3 class="text-2xl text-[var(--neon-cyan)] cyber-font mb-3">ВІДЕОКАРТА (GPU)</h3>
+                        <div class="mb-4">
+                            <span class="tag">NVIDIA RTX 4060 (8 ГБ)</span>
+                            <span class="tag">AMD Radeon RX 7600</span>
+                        </div>
+                        <p class="text-gray-300 text-lg mb-4">
+                            <strong>Чому так:</strong> Вона бере на себе рендеринг відео, роботу у Photoshop та
+                            3D-редакторах. RTX 4060 дозволить комфортно грати у будь-які сучасні ігри на високих
+                            налаштуваннях у Full HD та користуватися технологіями штучного інтелекту від NVIDIA.
+                        </p>
+                        <div class="image-placeholder h-40 rounded pink-border">
+                            <img src="https://i.ibb.co/TD6wKMMx/R6zb-NW4-Ey-UFXHd-D4-Laq8tb.jpg" alt="Відеокарта GPU">
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section 5: Додаткові компоненти (Материнська плата, БЖ) -->
+            <section id="extra" class="reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-white cyber-font tracking-wide">ПРИХОВАНІ ГЕРОЇ ЗБІРКИ</h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 03.5</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Материнська плата -->
+                    <div class="cyber-data-card">
+                        <h4 class="text-[var(--neon-cyan)] font-bold text-xl mb-2 cyber-font">МАТЕРИНСЬКА ПЛАТА</h4>
+                        <p class="text-gray-300 text-base">
+                            Це "скелет", що об'єднує всі деталі. Не варто брати найдешевшу: шукайте плати на чипсетах
+                            B660/B760 (для Intel) або B550/B650 (для AMD) з хорошими радіаторами на ланцюгах живлення
+                            (VRM). Наявність вбудованого Wi-Fi/Bluetooth буде великим плюсом для школяра.
+                        </p>
+                    </div>
+
+                    <!-- Блок живлення -->
+                    <div class="cyber-data-card"
+                        style="border-color: var(--neon-yellow); background: linear-gradient(90deg, rgba(252,238,10,0.1), transparent);">
+                        <h4 class="text-[var(--neon-yellow)] font-bold text-xl mb-2 cyber-font">БЛОК ЖИВЛЕННЯ (PSU)</h4>
+                        <p class="text-gray-300 text-base">
+                            На цьому <strong>категорично не можна економити</strong>. Дешевий блок живлення може згоріти
+                            і забрати з собою весь комп'ютер. Обирайте моделі від 600W із сертифікатом 80 PLUS Bronze
+                            (від брендів Chieftec, SeaSonic, BeQuiet).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Периферія -->
+            <section id="peripherals" class="reveal pb-12">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-700 pb-2">
+                    <h2 class="text-3xl md:text-4xl text-[var(--neon-cyan)] cyber-font tracking-wide">ПЕРИФЕРІЯ ТА
+                        ЗДОРОВ'Я</h2>
+                    <span class="text-gray-500 text-sm cyber-font">>> MODULE 04</span>
+                </div>
+
+                <p class="text-gray-300 mb-6 leading-relaxed text-lg">
+                    Оскільки 10-класник проводить за навчанням (і розвагами) багато годин поспіль, правильна периферія
+                    критично важлива для збереження здоров'я.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div
+                        class="bg-[rgba(255,255,255,0.02)] border border-[var(--neon-cyan)] p-6 hover:border-[var(--neon-pink)] transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 text-3xl opacity-20">👁️</div>
+                        <h4 class="text-[var(--neon-cyan)] font-bold text-xl mb-3 cyber-font">МОНІТОР (Зір)</h4>
+                        <p class="text-gray-300 mb-3">Оптимальний вибір — 24 дюйми (Full HD) або 27 дюймів (2K).
+                            <strong>Матриця IPS обов'язкова</strong> для правильної передачі кольорів та відсутності
+                            спотворень під кутом.
+                        </p>
+                        <p class="text-sm opacity-80 text-[var(--neon-yellow)]">Технології Flicker-Free (без мерехтіння)
+                            та Low Blue Light (зниження синього світла) — мастхев для захисту очей!</p>
+                    </div>
+
+                    <div
+                        class="bg-[rgba(255,255,255,0.02)] border border-[var(--neon-pink)] p-6 hover:border-[var(--neon-cyan)] transition-colors relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 text-3xl opacity-20">⌨️</div>
+                        <h4 class="text-[var(--neon-pink)] font-bold text-xl mb-3 cyber-font">МАНІПУЛЯТОРИ (Постава)
+                        </h4>
+                        <p class="text-gray-300 mb-3">Миша має бути ергономічної форми, що підходить під розмір долоні,
+                            щоб уникнути тунельного синдрому зап'ястя.</p>
+                        <p class="text-sm opacity-80">Клавіатура з чітким натисканням підвищує швидкість друку рефератів
+                            та коду.</p>
+                    </div>
+
+                    <!-- Місце для фото сетапу -->
+                    <div class="md:col-span-2 image-placeholder h-64 md:h-96 yellow-border rounded">
+                        <img src="https://i.ibb.co/Z6hyYLjm/header.jpg" alt="Ергономічне робоче місце та периферія">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER (Підвал сайту) -->
+        <footer class="cyber-box p-8 md:p-12 mt-16 border-t-4 border-t-[var(--neon-pink)] bg-[rgba(10,10,15,0.95)]">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Про проєкт -->
+                <div>
+                    <h4 class="text-[var(--neon-cyan)] cyber-font text-xl mb-4 border-b border-gray-700 pb-2">ПРО ПРОЄКТ
+                    </h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Дослідницька робота на тему вибору оптимального комп'ютера для навчання та розвитку. Створено з
+                        метою допомогти учням старших класів зробити правильний вибір техніки.
+                    </p>
+                    <div
+                        class="inline-flex items-center gap-2 border border-[var(--neon-yellow)] bg-[rgba(252,238,10,0.05)] px-3 py-1">
+                        <div class="w-1.5 h-1.5 bg-[var(--neon-yellow)] rounded-full animate-ping"></div>
+                        <span class="cyber-font text-xs text-[var(--neon-yellow)] uppercase">Система активна</span>
+                    </div>
+                </div>
+
+                <!-- Навігація -->
+                <div>
+                    <h4 class="text-[var(--neon-yellow)] cyber-font text-xl mb-4 border-b border-gray-700 pb-2">ШВИДКІ
+                        ПОСИЛАННЯ</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#intro" class="cyber-link">Головний термінал</a></li>
+                        <li><a href="#criteria" class="cyber-link">Критерії вибору</a></li>
+                        <li><a href="#components" class="cyber-link">Аналіз комплектуючих</a></li>
+                        <li><a href="#" class="cyber-link text-[var(--neon-pink)]">Завантажити презентацію</a></li>
+                        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdfdt4y5vtnAlWOCrJ0pnobmbmh7KwgkxW1xrHAnAAEwkuusw/viewform?usp=dialog"
+                                target="_blank" class="cyber-link text-[var(--neon-cyan)]">Пройти опитування</a></li>
+                    </ul>
+                </div>
+
+                <!-- Контакти -->
+                <div>
+                    <h4 class="text-[var(--neon-pink)] cyber-font text-xl mb-4 border-b border-gray-700 pb-2">ЗВ'ЯЗОК
+                        (КОНТАКТИ)</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="text-[var(--neon-pink)]">></span> <span
+                                class="text-white font-bold">Email:</span> <a href="mailto:kamilamironenko005@gmail.com"
+                                class="hover:text-[var(--neon-cyan)] transition-colors">kamilamironenko005@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-[var(--neon-pink)]">></span> <span
+                                class="text-white font-bold">Telegram:</span> <a href="https://t.me/Kami_Kavlika"
+                                target="_blank"
+                                class="hover:text-[var(--neon-cyan)] transition-colors">@Kami_Kavlika</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-[var(--neon-pink)]">></span> <span
+                                class="text-white font-bold">Локація:</span> Український кібер-простір
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="mt-12 pt-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-500 text-xs md:text-sm cyber-font tracking-widest text-center md:text-left">
+                    &copy; 2026 МИРОНЕНКО КАМІЛА. 10 КЛАС.<br>ВСІ ПРАВА ЗАХИЩЕНО.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#intro" class="btn-cyber btn-cyan text-xs py-2 px-4 shadow-none">
+                        ⇧ ВГОРУ
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Скрипт для анімації при скролі та підсвітки меню -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Анімація появи елементів (Scroll Reveal)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Підсвітка активного пункту меню
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
